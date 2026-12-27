@@ -31,7 +31,9 @@ module Ordinare
 
       ranges_to_sort.each do |range|
         content[range[:start_index]..range[:end_index]] =
-          content[range[:start_index]..range[:end_index]].sort
+          content[range[:start_index]..range[:end_index]].sort_by do |line|
+            line[/\A\s*gem\s+['"]([^'"]+)['"]/, 1] || line
+          end
       end
 
       content
@@ -56,7 +58,7 @@ module Ordinare
         start_index = current_range[:start_index]
         end_index = current_range[:end_index]
 
-        if gem && !gems[index - 1] && gems[index + 1]
+        if gem && (index.zero? || !gems[index - 1]) && gems[index + 1]
           current_range[:start_index] = index
           current_range[:end_index] = index if index == gems.length - 1
 
