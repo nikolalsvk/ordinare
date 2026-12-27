@@ -11,8 +11,8 @@ gem 'compass-rails', '~> 2.0'
 gem 'sass-rails', '~> 4.0.0'
 
 group :test do
-  gem "rspec-rails", "~>3.0"
   gem 'capybara', '~> 2.6.2'
+  gem "rspec-rails", "~>3.0"
 
   gem 'cucumber-rails', '~> 1.4.0', require: false # require: false is needed for cucumber-rails
 
